@@ -1,0 +1,3 @@
+/benchmark/index.csv text eol=lf
+/benchmark/maps/*.map text eol=lf
+/benchmark/instances/**/*.agents text eol=lf

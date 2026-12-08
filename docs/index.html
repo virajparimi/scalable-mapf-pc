@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints">
+  <meta property="og:title" content="A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints"/>
+  <meta property="og:description" content="PIBT-PC, LaCAM-PC and LaCAM*-PC: configuration search for multi-agent path finding with precedence constraints, scaling to 6,000 agents."/>
+  <meta property="og:url" content="https://scalable-mapf-pc-mers.csail.mit.edu"/>
+  <meta property="og:image" content="https://scalable-mapf-pc-mers.csail.mit.edu/static/images/preview.jpg"/>
+  <meta property="og:image:width" content="1280"/>
+  <meta property="og:image:height" content="720"/>
+  <meta name="keywords" content="Multi-Agent Path Finding; Precedence Constraints; MAPF-PC; PIBT; LaCAM; Configuration Search; Multi-Robot Systems">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://people.csail.mit.edu/vparimi/">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+      </a>
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://info-mapf-mers.csail.mit.edu/">
+            Info-MAPF
+          </a>
+          <a class="navbar-item" href="https://safe-visual-mapf-mers.csail.mit.edu/">
+            Safe-Visual-MAPF
+          </a>
+          <a class="navbar-item" href="https://rb-safe-visual-mapf-mers.csail.mit.edu/">
+            RB-Safe-Visual-MAPF
+          </a>
+          <a class="navbar-item" href="https://diff-mapf-mers.csail.mit.edu/">
+            Diff-MAPF
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div class="title is-1 publication-title">
+            <a href="https://mers.csail.mit.edu/" target="_blank">
+              <img src="static/images/mers_logo.png" alt="MERS" style="width: 100px; vertical-align: middle; margin-right: 10px;">
+            </a>
+            <h1>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints</h1>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://people.csail.mit.edu/vparimi/" target="_blank">Viraj Parimi</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.csail.mit.edu/person/brian-williams" target="_blank">Brian Williams</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Massachusetts Institute of Technology<br>
+              <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank">AAAI '27</a>
+            </span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2612.10390" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/virajparimi/scalable-mapf-pc" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2612.10390" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://youtu.be/nSIiJNAe19k" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video poster="static/images/teaser_poster.jpg" id="teaser" autoplay controls muted loop playsinline preload="metadata" style="width: 100%;">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        PIBT-PC, LaCAM-PC and LaCAM*-PC plan for agents that visit ordered goal sequences under precedence constraints, from a few robots to 6,000 agents.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Multi-Agent Path Finding with Precedence Constraints (MAPF-PC) requires agents to visit ordered goal sequences while satisfying arbitrary acyclic dependencies among goals. Existing MAPF-PC solvers coordinate complete single-agent paths with CBS-PC providing completeness and optimality but demonstrated only at the scale of dozens of agents, while PBS-PC reaches hundreds by sacrificing both guarantees. Scalable MAPF methods based on priority inheritance and lazy configuration search do not transfer directly to MAPF-PC because active goals depend on task progress, and an agent blocked by precedence constraints may be unable to resolve the blockage itself. We extend these paradigms to MAPF-PC by augmenting joint configurations with task progress and introducing precedence donation, which propagates priority through the dependency graph to agents that own the blocking goals. Building on this mechanism, we introduce three planners. PIBT-PC is a fast online solver that constructs one joint move at a time but is incomplete. LaCAM-PC embeds PIBT-PC within lazy configuration search to revisit earlier coordination decisions, achieving completeness. LaCAM*-PC further retains and rewires the explored configuration graph, providing anytime improvement and eventual optimality. We also release a benchmark of over 5,000 fixed-assignment instances spanning fourteen maps, varying goal-sequence lengths and precedence structures. Our methods solve up to 91.7% of the 5,020 standard instances, compared with 2.6% and 24.0% for CBS-PC and PBS-PC respectively, and the LaCAM variants remain within 3% of their sum of loss on jointly solved instances. They can also scale to instances with up to 6,000 agents and 12,000 goals, more than an order of magnitude beyond the previously reported MAPF-PC frontier.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero" id="video">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Video</h2>
+    <div class="publication-video">
+      <iframe src="https://www.youtube.com/embed/nSIiJNAe19k?rel=0" title="Project video" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Why Task Order Is Not Enough</h2>
+    <img src="static/images/overview.svg" style="width: 100%;" alt="Two robots in a corridor with a dead end. Planning in task order lets robot 1 park at A and seal robot 2 in; configuration search lets robot 2 leave the dead end first while A still finishes before B."/>
+    <h2 class="subtitle has-text-centered" style="margin-top: 20px;">
+      Goal A must be completed before goal B. If robot 1 is planned first because its goal comes first, it parks at A and robot 2 can no longer leave the dead end to reach B. Searching over joint configurations lets robot 2 move out first while A still finishes before B.
+    </h2>
+  </div>
+</section>
+
+<section class="section hero" id="illustrative-runs">
+  <div class="container">
+    <h2 class="title is-3 has-text-centered">Illustrative Runs</h2>
+    <div id="runs-carousel" class="carousel results-carousel">
+      <div class="item">
+        <h2 class="title is-4 has-text-centered">PIBT-PC solves where CBS-PC times out</h2>
+        <video poster="static/images/poster_maze_cbs_vs_pibt.jpg" controls muted loop playsinline preload="metadata">
+          <source src="static/videos/maze_cbs_vs_pibt.mp4" type="video/mp4">
+        </video>
+        <p class="run-caption has-text-centered">On a maze with 17 agents, CBS-PC finds no solution within 30 seconds, while PIBT-PC plans in under a millisecond.</p>
+      </div>
+      <div class="item">
+        <h2 class="title is-4 has-text-centered">LaCAM-PC recovers where PIBT-PC fails</h2>
+        <video poster="static/images/poster_recovery_pibt_vs_lacam.jpg" controls muted loop playsinline preload="metadata">
+          <source src="static/videos/recovery_pibt_vs_lacam.mp4" type="video/mp4">
+        </video>
+        <p class="run-caption has-text-centered">PIBT-PC cannot revisit an earlier move and fails. LaCAM-PC searches over joint configurations and solves the same instance.</p>
+      </div>
+      <div class="item">
+        <h2 class="title is-4 has-text-centered">LaCAM*-PC matches the CBS-PC optimum 275x earlier</h2>
+        <video poster="static/images/poster_quality_cbs_vs_lacam_star.jpg" controls muted loop playsinline preload="metadata">
+          <source src="static/videos/quality_cbs_vs_lacam_star.mp4" type="video/mp4">
+        </video>
+        <p class="run-caption has-text-centered">CBS-PC needs 12 seconds to find the optimal plan. The first plan of LaCAM*-PC, found in 0.04 seconds, already has the same sum of loss.</p>
+      </div>
+      <div class="item">
+        <h2 class="title is-4 has-text-centered">PIBT-PC on three robots</h2>
+        <video poster="static/images/poster_hardware_pibt.jpg" controls muted loop playsinline preload="metadata">
+          <source src="static/videos/hardware_pibt.mp4" type="video/mp4">
+        </video>
+        <p class="run-caption has-text-centered">The plan of PIBT-PC executed on three TurtleBot3 robots, at 8x speed. The panel shows the same plan in the visualizer, turned to match the camera.</p>
+      </div>
+      <div class="item">
+        <h2 class="title is-4 has-text-centered">LaCAM-PC on three robots</h2>
+        <video poster="static/images/poster_hardware_lacam.jpg" controls muted loop playsinline preload="metadata">
+          <source src="static/videos/hardware_lacam.mp4" type="video/mp4">
+        </video>
+        <p class="run-caption has-text-centered">The plan of LaCAM-PC on the same grid. Both plans complete all 8 goals in 21 timesteps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item">
+          <h2 class="title has-text-centered">Instances Solved over Time</h2>
+          <img src="static/images/coverage.svg" alt="Cumulative percentage of 5,020 instances solved within 30 seconds" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            Within 30 seconds, LaCAM*-PC, LaCAM-PC and PIBT-PC solve 91.7%, 89.3% and 70.4% of 5,020 instances, compared with 24.0% for PBS-PC and 2.6% for CBS-PC.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">Controlled Scalability</h2>
+          <img src="static/images/controlled_scaling.svg" alt="Success rates as agents and precedence constraints increase" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            With 30 to 100 agents or 80 to 280 precedence constraints, LaCAM-PC solves all 1,300 instances and LaCAM*-PC all but one.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">Twelve Maps</h2>
+          <img src="static/images/map_coverage.png" alt="Success rates across twelve maps" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            Success rates across 3,240 instances on open, random, room, maze, warehouse, game and city maps, with 1, 4 or 8 goals per agent.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">Precedence Structure</h2>
+          <img src="static/images/precedence_structure.svg" alt="Success rates on five precedence-graph families" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            Success rates on five families of precedence graphs with the same maps and goal sequences, and on spatially coupled instances that also change goal placement.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">Precedence Donation</h2>
+          <img src="static/images/precedence_donation.svg" alt="Success rates with precedence donation disabled and enabled" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            Success rates with precedence donation disabled and enabled, for PIBT-PC, LaCAM-PC and LaCAM*-PC.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">Anytime Refinement</h2>
+          <img src="static/images/refinement.svg" alt="LaCAM*-PC loss over time, relative to its first solution" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            LaCAM*-PC keeps lowering the sum of loss after its first solution.
+          </h2>
+        </div>
+        <div class="item">
+          <h2 class="title has-text-centered">2,000 to 6,000 Agents</h2>
+          <img src="static/images/large_scale.png" alt="Success rates with 2,000, 4,000 and 6,000 agents on three maps" class="result-figure"/>
+          <h2 class="subtitle has-text-centered result-caption">
+            Success rates within 300 seconds on three large maps with 2,000, 4,000 and 6,000 agents.
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Benchmark</h2>
+    <p>
+      We release 5,200 MAPF-PC instances on 14 maps from the <a href="https://movingai.com/benchmarks/mapf.html" target="_blank">MovingAI MAPF benchmark</a>, in four suites. The instances, maps and scripts to run every planner on them are in the <a href="https://github.com/virajparimi/scalable-mapf-pc/tree/main/benchmark" target="_blank">code repository</a>.
+    </p>
+  </div>
+  <div class="container benchmark-maps">
+    <img src="static/images/benchmark_maps.png" alt="The 14 benchmark maps, with the number of instances on each map and the suites that use it"/>
+    <p class="benchmark-credit">Map images from the <a href="https://movingai.com/benchmarks/mapf/index.html" target="_blank">MovingAI MAPF benchmark</a>.</p>
+  </div>
+  <div class="container is-max-desktop content">
+    <table class="table is-fullwidth benchmark-table">
+      <thead>
+        <tr><th>Suite</th><th class="has-text-right">Instances</th><th class="has-text-right">Maps</th><th>What varies</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sweeps</td><td class="has-text-right">1,300</td><td class="has-text-right">2</td><td>30 to 100 agents with 200 goals and 120 precedence constraints, or 60 agents with 80 to 280 constraints</td></tr>
+        <tr><td>Cross-map</td><td class="has-text-right">3,240</td><td class="has-text-right">12</td><td>Agent load, 1, 4 or 8 goals per agent, and 0, 0.25 or 1 precedence constraint per goal</td></tr>
+        <tr><td>Precedence structure</td><td class="has-text-right">480</td><td class="has-text-right">4</td><td>The shape of the precedence graph (layered, serial chain, fork-join, barrier, hybrid, or tied to shared locations), with 4 or 8 goals per agent</td></tr>
+        <tr><td>Large scale</td><td class="has-text-right">180</td><td class="has-text-right">3</td><td>2,000, 4,000 or 6,000 agents with 1 or 2 goals each, and 0.25 or 1 precedence constraint per goal</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section hero is-light" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <div class="bibtex-block">
+      <button type="button" class="bibtex-copy" aria-label="Copy BibTeX">Copy</button>
+      <pre><code>
+<span class="bib-line">@inproceedings{parimi2027scalable,</span>
+<span class="bib-line">  title     = {A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints},</span>
+<span class="bib-line">  author    = {Parimi, Viraj and Williams, Brian C.},</span>
+<span class="bib-line">  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},</span>
+<span class="bib-line">  year      = {2027}</span>
+<span class="bib-line">}</span>
+</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
